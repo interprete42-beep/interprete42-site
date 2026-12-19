@@ -97,6 +97,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--violette);outline:2px
 .hint{font-size:15px;color:var(--gris)}
 .err{color:#B4432F;font-weight:500;font-size:15px}
 .err:empty{display:none}
+.ok{background:#EAF3EE;color:#1F5A3D;border-radius:14px;padding:14px 16px;font-weight:500}
+.ok[hidden]{display:none}
 .faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));column-gap:40px;margin-top:16px}
 details{border-bottom:1px solid var(--trait);padding:16px 0}
 summary{font-weight:600;font-size:19px;cursor:pointer;min-height:30px}
@@ -204,6 +206,16 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 </div>
 </fieldset>
 <fieldset>
+<legend>Vous m'avez connue par… <span style="font-weight:400;color:var(--gris)">(facultatif)</span></legend>
+<div class="chips">
+<label><input type="radio" name="via" value="Google"><span>Google</span></label>
+<label><input type="radio" name="via" value="Bouche-à-oreille"><span>Bouche-à-oreille</span></label>
+<label><input type="radio" name="via" value="Association"><span>Une association</span></label>
+<label><input type="radio" name="via" value="Professionnel"><span>Un professionnel</span></label>
+<label><input type="radio" name="via" value="Réseaux sociaux"><span>Réseaux sociaux</span></label>
+</div>
+</fieldset>
+<fieldset>
 <legend>Vos coordonnées</legend>
 <div class="row2">
 <label class="sr" for="nom">Nom et prénom</label>
@@ -215,12 +227,13 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 <textarea id="mot" name="mot" placeholder="Un petit mot (facultatif). Inutile de donner des détails médicaux, on en parlera ensemble."></textarea>
 </fieldset>
 <div class="err" id="err" role="alert"></div>
+<div class="ok" id="ok" role="status" hidden></div>
 <div class="send">
 <button class="btn btn-prune" type="submit" data-via="whatsapp">Envoyer par WhatsApp</button>
 <button class="btn btn-line" type="submit" data-via="sms">par SMS</button>
-<button class="btn btn-line" type="submit" data-via="mail">par e-mail</button>
+<button class="btn btn-line" type="submit" data-via="mail">Envoyer d'ici</button>
 </div>
-<span class="hint">Le message s'ouvre tout rempli dans votre application : vous n'avez plus qu'à l'envoyer, et vous en gardez une trace.</span>
+<span class="hint">WhatsApp ou SMS : le message s'ouvre tout rempli, vous n'avez plus qu'à l'envoyer et vous en gardez une trace. « Envoyer d'ici » : votre demande part directement, sans rien ouvrir.</span>
 </div>
 </div>
 </form>
@@ -232,7 +245,7 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 <details><summary>Combien ça coûte ?</summary><p>Chaque intervention est sur devis, gratuit et sans engagement. Le prix dépend de la situation : la durée, le nombre de personnes présentes, le lieu et le déplacement, le niveau technique du sujet. Vous le connaissez avant de vous engager.</p></details>
 <details><summary>C'est urgent, comment faire ?</summary><p>Écrivez-moi directement par <a href="sms:+33650645913">SMS</a> ou <a href="https://wa.me/33650645913">WhatsApp</a> au 06 50 64 59 13, je réponds au plus vite.</p></details>
 <details><summary>Vous vous déplacez jusqu'où ?</summary><p>Partout en Auvergne-Rhône-Alpes : Loire, Rhône, Ardèche, Isère, Ain, Puy-de-Dôme, Haute-Loire, et la Savoie sur demande.</p></details>
-<details><summary>Et la confidentialité ?</summary><p>Je suis tenue au secret professionnel : rien de ce qui se dit pendant une intervention ne sort de la pièce. Ce site n'enregistre aucune donnée : votre demande part directement de votre téléphone vers le mien.</p></details>
+<details><summary>Et la confidentialité ?</summary><p>Je suis tenue au secret professionnel : rien de ce qui se dit pendant une intervention ne sort de la pièce. Ce site ne dépose aucun cookie. Votre demande m'est transmise uniquement pour vous répondre et organiser l'intervention.</p></details>
 </div>
 </section>
 </main>
@@ -246,7 +259,8 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 
 <script>
 (function(){
-var TEL='33650645913', MAIL='contact@interprete42.fr';
+var TEL='33650645913', MAIL='contact@interprete42.fr', OUTIL='https://claude.ai/artifact/7iQyujKvENiJ6kc3AQARH1';
+var qs=new URLSearchParams(location.search), SRC=(qs.get('src')||qs.get('utm_source')||'').slice(0,40);
 var f=document.getElementById('form'), err=document.getElementById('err'), via='whatsapp';
 f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via;});});
 function val(n){var e=f.elements[n];return e?(e.value||'').trim():'';}
@@ -266,11 +280,22 @@ if(radio('qui'))L.push('Demandé par : '+radio('qui'));
 L.push('Nom : '+val('nom'));
 if(val('contact'))L.push('Contact : '+val('contact'));
 if(val('mot'))L.push('Message : '+val('mot'));
-var t=L.join('\n'), u;
-if(via==='mail')u='mailto:'+MAIL+'?subject='+encodeURIComponent("Demande d'interprète - "+val('date')+' - '+val('nom'))+'&body='+encodeURIComponent(t);
-else if(via==='sms')u='sms:+'+TEL+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t);
-else u='https://wa.me/'+TEL+'?text='+encodeURIComponent(t);
-window.location.href=u;
+var src=radio('via');if(src)L.push('Connue via : '+src);
+if(SRC)L.push('Origine : '+SRC);
+var ref='P-'+Date.now().toString(36).slice(-3).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase();
+L.push('Réf. : '+ref);
+var t=L.join('\n'), subj="Demande d'interprète - "+val('date')+' - '+val('nom'), canal={whatsapp:'WhatsApp',sms:'SMS',mail:'Site'}[via];
+// Copie automatique par e-mail : c'est elle que l'outil relève tout seul. Le lien vers l'outil n'apparaît que dans cette copie.
+var copie=fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({_subject:subj,_template:'box',_captcha:'false',Demande:t,Canal:canal,Reference:ref,'Ouvrir dans mon outil':OUTIL+'#ref='+ref})})
+.then(function(r){return r.ok;}).catch(function(){return false;});
+function merci(){var ok=document.getElementById('ok');ok.textContent='Merci ! Votre demande est bien partie (réf. '+ref+'). Je vous réponds sous 24 h.';ok.hidden=false;ok.scrollIntoView({block:'center'});}
+if(via==='mail'){
+copie.then(function(ok){if(ok){merci();f.reset();}else{window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(t);}});
+return;}
+var u=via==='sms'?'sms:+'+TEL+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t):'https://wa.me/'+TEL+'?text='+encodeURIComponent(t);
+merci();
+setTimeout(function(){window.location.href=u;},400);
 });
 fetch('dispo.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
 if(!d||!d.jours||!d.jours.length)return;
