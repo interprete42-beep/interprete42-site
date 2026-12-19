@@ -287,7 +287,7 @@ L.push('Réf. : '+ref);
 var t=L.join('\n'), subj="Demande d'interprète - "+val('date')+' - '+val('nom'), canal={whatsapp:'WhatsApp',sms:'SMS',mail:'Site'}[via];
 // Copie automatique par e-mail : c'est elle que l'outil relève tout seul. Le lien vers l'outil n'apparaît que dans cette copie.
 var copie=fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},
-body:JSON.stringify({_subject:subj,_template:'box',_captcha:'false',Demande:t,Canal:canal,Reference:ref,'Ouvrir dans mon outil':OUTIL+'#ref='+ref})})
+body:JSON.stringify({_subject:subj,_template:'box',_captcha:'false',Demande:t,Canal:canal,Reference:ref,'Ouvrir dans mon outil':OUTIL+'#'+ref})})
 .then(function(r){return r.ok;}).catch(function(){return false;});
 function merci(){var ok=document.getElementById('ok');ok.textContent='Merci ! Votre demande est bien partie (réf. '+ref+'). Je vous réponds sous 24 h.';ok.hidden=false;ok.scrollIntoView({block:'center'});}
 if(via==='mail'){
