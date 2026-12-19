@@ -229,11 +229,11 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 <div class="err" id="err" role="alert"></div>
 <div class="ok" id="ok" role="status" hidden></div>
 <div class="send">
-<button class="btn btn-prune" type="submit" data-via="whatsapp">Envoyer par WhatsApp</button>
+<button class="btn btn-prune" type="submit" data-via="mail" style="flex:1 1 100%">Envoyer</button>
+<button class="btn btn-line" type="submit" data-via="whatsapp">par WhatsApp</button>
 <button class="btn btn-line" type="submit" data-via="sms">par SMS</button>
-<button class="btn btn-line" type="submit" data-via="mail">Envoyer d'ici</button>
 </div>
-<span class="hint">WhatsApp ou SMS : le message s'ouvre tout rempli, vous n'avez plus qu'à l'envoyer et vous en gardez une trace. « Envoyer d'ici » : votre demande part directement, sans rien ouvrir.</span>
+<span class="hint">« Envoyer » : votre demande part directement. Vous préférez garder une trace dans vos messages ? Choisissez WhatsApp ou SMS, le message s'ouvre tout rempli.</span>
 </div>
 </div>
 </form>
@@ -261,7 +261,7 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 (function(){
 var TEL='33650645913', MAIL='contact@interprete42.fr', OUTIL='https://claude.ai/artifact/7iQyujKvENiJ6kc3AQARH1';
 var qs=new URLSearchParams(location.search), SRC=(qs.get('src')||qs.get('utm_source')||'').slice(0,40);
-var f=document.getElementById('form'), err=document.getElementById('err'), via='whatsapp';
+var f=document.getElementById('form'), err=document.getElementById('err'), via='mail';
 f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via;});});
 function val(n){var e=f.elements[n];return e?(e.value||'').trim():'';}
 function radio(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
