@@ -259,7 +259,7 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 
 <script>
 (function(){
-var TEL='33650645913', MAIL='contact@interprete42.fr', OUTIL='https://claude.ai/artifact/7iQyujKvENiJ6kc3AQARH1';
+var TEL='33650645913', MAIL='contact@interprete42.fr', OUTIL='https://claude.ai/artifact/7iQyujKvENiJ6kc3AQARH1', W3F='dbf8a90f-6bfe-46dd-b972-dab6c94fc808';
 var qs=new URLSearchParams(location.search), SRC=(qs.get('src')||qs.get('utm_source')||'').slice(0,40);
 var f=document.getElementById('form'), err=document.getElementById('err'), via='mail';
 f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via;});});
@@ -287,10 +287,10 @@ L.push('Réf. : '+ref);
 var t=L.join('\n'), subj="Demande d'interprète - "+val('date')+' - '+val('nom'), canal={whatsapp:'WhatsApp',sms:'SMS',mail:'Site'}[via];
 // Copie automatique par e-mail : c'est elle que l'outil relève tout seul. Le lien vers l'outil n'apparaît que dans cette copie.
 var ctl=window.AbortController?new AbortController():null; if(ctl)setTimeout(function(){ctl.abort();},12000);
-var copie=fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',keepalive:via!=='mail',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},
-body:JSON.stringify({_subject:subj,_template:'box',_captcha:'false',Demande:t,Canal:canal,Reference:ref,'Ouvrir dans mon outil':OUTIL+'#'+ref})})
+var copie=fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:via!=='mail',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({access_key:W3F,subject:subj,from_name:'interprete42.fr',Demande:t,Canal:canal,Reference:ref,'Ouvrir dans mon outil':OUTIL+'#'+ref,botcheck:''})})
 .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
-var ok=r.ok&&(j.success===true||j.success==='true'||/activ/i.test(j.message||''));
+var ok=r.ok&&(j.success===true||j.success==='true');
 if(!ok&&window.console)console.warn('Envoi formulaire :',r.status,j);return ok;});})
 .catch(function(e){if(window.console)console.warn('Envoi formulaire :',e);return false;});
 function merci(){var ok=document.getElementById('ok');ok.textContent='Merci ! Votre demande est bien partie (réf. '+ref+'). Je vous réponds sous 24 h.';ok.hidden=false;ok.scrollIntoView({block:'center'});}
