@@ -286,12 +286,20 @@ var ref='P-'+Date.now().toString(36).slice(-3).toUpperCase()+Math.random().toStr
 L.push('Réf. : '+ref);
 var t=L.join('\n'), subj="Demande d'interprète - "+val('date')+' - '+val('nom'), canal={whatsapp:'WhatsApp',sms:'SMS',mail:'Site'}[via];
 // Copie automatique par e-mail : c'est elle que l'outil relève tout seul. Le lien vers l'outil n'apparaît que dans cette copie.
-var copie=fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},
+var ctl=window.AbortController?new AbortController():null; if(ctl)setTimeout(function(){ctl.abort();},12000);
+var copie=fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',keepalive:via!=='mail',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},
 body:JSON.stringify({_subject:subj,_template:'box',_captcha:'false',Demande:t,Canal:canal,Reference:ref,'Ouvrir dans mon outil':OUTIL+'#'+ref})})
-.then(function(r){return r.ok;}).catch(function(){return false;});
+.then(function(r){return r.json().catch(function(){return {};}).then(function(j){
+var ok=r.ok&&(j.success===true||j.success==='true'||/activ/i.test(j.message||''));
+if(!ok&&window.console)console.warn('Envoi formulaire :',r.status,j);return ok;});})
+.catch(function(e){if(window.console)console.warn('Envoi formulaire :',e);return false;});
 function merci(){var ok=document.getElementById('ok');ok.textContent='Merci ! Votre demande est bien partie (réf. '+ref+'). Je vous réponds sous 24 h.';ok.hidden=false;ok.scrollIntoView({block:'center'});}
 if(via==='mail'){
-copie.then(function(ok){if(ok){merci();f.reset();}else{window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(t);}});
+var b=f.querySelector('button[data-via="mail"]'), lab=b.textContent; b.disabled=true; b.textContent='Envoi en cours…';
+copie.then(function(ok){b.disabled=false;b.textContent=lab;
+if(ok){merci();f.reset();}
+else{err.innerHTML='';err.appendChild(document.createTextNode("L'envoi n'a pas abouti. Utilisez WhatsApp ou SMS ci-dessous, ou "));
+var a=document.createElement('a');a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(t);a.textContent='écrivez-moi à '+MAIL;err.appendChild(a);err.appendChild(document.createTextNode('.'));}});
 return;}
 var u=via==='sms'?'sms:+'+TEL+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t):'https://wa.me/'+TEL+'?text='+encodeURIComponent(t);
 merci();
