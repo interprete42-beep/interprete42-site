@@ -20,7 +20,7 @@
 @font-face{font-family:Fraunces;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fraunces.woff2) format("woff2")}
 @font-face{font-family:Fraunces;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/fraunces-italic.woff2) format("woff2")}
 @font-face{font-family:Jost;font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/jost.woff2) format("woff2")}
-:root{--prune:#3B1640;--violette:#7A3E84;--plum2:#5B2A62;--lilas:#E9D8F2;--lilas2:#F3ECF6;--laiton:#B08A3E;--or:#D8B979;--papier:#FBF7F1;--encre:#2A1A2E;--gris:#6E5A70;--gris2:#4A3A4D;--trait:#E7DCCF;--champ:#D6C3DD;--vert:#2F7A55}
+:root{--prune:#3B1640;--violette:#7A3E84;--plum2:#5B2A62;--lilas:#E9D8F2;--lilas2:#F3ECF6;--laiton:#B08A3E;--or:#D8B979;--papier:#FBF7F1;--encre:#2A1A2E;--gris:#6E5A70;--gris2:#4A3A4D;--trait:#E7DCCF;--champ:#96779F;--vert:#2F7A55}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -55,6 +55,8 @@ main{display:flex;flex-direction:column;gap:clamp(48px,7vw,80px);padding:clamp(4
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin-top:24px}
 .tile{background:#fff;border:1px solid var(--trait);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px}
 .tile b{color:var(--prune);font-size:20px}.tile span{color:var(--gris)}
+.moi{background:var(--lilas2);border-radius:24px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:12px}
+.moi p{margin:0;color:var(--gris2);max-width:62ch}
 .duo{display:flex;flex-wrap:wrap;gap:48px}
 .steps{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px}
 .step{display:flex;gap:18px;align-items:flex-start}
@@ -79,8 +81,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:col
 legend{font-weight:600;color:var(--prune);padding:0;margin-bottom:8px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}.row3 label:last-child{grid-column:1/-1}.row2{grid-template-columns:1fr}}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--gris)}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}.row3 label:first-child{grid-column:1/-1}.row2{grid-template-columns:1fr}}
+@media (max-width:420px){.row3{grid-template-columns:1fr}}
+label.f{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--gris)}
 input[type=text],input[type=date],input[type=time],select,textarea{width:100%;min-height:50px;border:1px solid var(--champ);border-radius:12px;padding:0 14px;font:inherit;font-size:17px;background:#fff;color:var(--encre)}
 textarea{min-height:96px;padding:12px 14px;font-size:16px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--violette);outline:2px solid var(--lilas)}
@@ -100,13 +103,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--violette);outline:2px
 .ok{background:#EAF3EE;color:#1F5A3D;border-radius:14px;padding:14px 16px;font-weight:500}
 .ok[hidden]{display:none}
 .faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));column-gap:40px;margin-top:16px}
-details{border-bottom:1px solid var(--trait);padding:16px 0}
-summary{font-weight:600;font-size:19px;cursor:pointer;min-height:30px}
-details p{margin:10px 0 0;color:var(--gris2)}
+details{border-bottom:1px solid var(--trait);padding:4px 0}
+summary{font-weight:600;font-size:19px;cursor:pointer;padding:12px 0;min-height:48px}
+details p{margin:0 0 12px;color:var(--gris2)}
 footer{background:var(--prune);color:#D9C6E6;padding:40px 0;font-size:16px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
 footer .nm{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:28px;color:var(--papier)}
-footer a{color:#E4D6EC}footer a:hover{color:#fff}
+footer a{color:#E4D6EC;display:inline-flex;align-items:center;min-height:48px}footer a:hover{color:#fff}
 footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -141,7 +144,7 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 
 <main>
 <section class="wrap" aria-labelledby="t-acc">
-<h2 id="t-acc">Je vous <em>accompagne</em></h2>
+<h2 id="t-acc">J'<em>interviens</em></h2>
 <div class="tiles">
 <div class="tile"><b>Santé et social</b><span>Médecin, hôpital, assistante sociale</span></div>
 <div class="tile"><b>Démarches</b><span>Notaire, banque, mairie, avocat</span></div>
@@ -154,8 +157,9 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 <div class="steps">
 <h2>Comment ça <em>se passe</em></h2>
 <div class="step"><i aria-hidden="true">1</i><div><b>Vous me dites quand et où</b><br><span>Une minute, depuis votre téléphone.</span></div></div>
-<div class="step"><i aria-hidden="true">2</i><div><b>Je confirme sous 24 h</b><br><span>Avec un devis clair, gratuit et sans engagement.</span></div></div>
-<div class="step"><i aria-hidden="true">3</i><div><b>Je suis là, à l'heure</b><br><span>Et tout ce qui se dit reste entre nous : je suis tenue au secret professionnel.</span></div></div>
+<div class="step"><i aria-hidden="true">2</i><div><b>Je confirme sous 24 h en semaine</b><br><span>Avec un devis clair, gratuit et sans engagement.</span></div></div>
+<div class="step"><i aria-hidden="true">3</i><div><b>Je prépare</b><br><span>Souvent, je ne vous connais pas encore. Un ordre du jour ou un document m'aide à bien traduire, sans détail médical.</span></div></div>
+<div class="step"><i aria-hidden="true">4</i><div><b>Je suis là, à l'heure</b><br><span>Et tout ce qui se dit reste entre nous : je suis tenue au secret professionnel.</span></div></div>
 </div>
 <div class="dispo" id="dispo" hidden>
 <h2>Mes prochaines <em>disponibilités</em></h2>
@@ -239,6 +243,24 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 </form>
 </section>
 
+<section class="wrap" aria-labelledby="t-met">
+<h2 id="t-met">Mon métier, <em>en clair</em></h2>
+<div class="tiles">
+<div class="tile"><b>Pour les sourds et les entendants</b><span>Je ne suis pas « l'interprète de la personne sourde » : vous avez tout autant besoin de moi pour la comprendre.</span></div>
+<div class="tile"><b>Le sens, pas le mot à mot</b><span>Si vous connaissez un peu la LSF ou lisez sur les lèvres, un écart avec les mots n'est pas forcément une erreur.</span></div>
+<div class="tile"><b>Je traduis, je ne conseille pas</b><span>Ma déontologie m'interdit de donner mon avis. Les décisions restent les vôtres.</span></div>
+<div class="tile"><b>Un métier de niveau Master 2</b><span>On y apprend l'interprétation, pas la LSF : il faut déjà un niveau C1 pour y entrer.</span></div>
+</div>
+</section>
+
+<section class="wrap" aria-labelledby="t-moi">
+<div class="moi">
+<h2 id="t-moi">Une interprète, <em>pas un robot</em></h2>
+<p>En salle d'attente, je discute volontiers : je découvre votre façon de signer et un peu de contexte, pour mieux traduire. Après le rendez-vous, je peux rester un moment : je retire ma casquette d'interprète et je redeviens Karine.</p>
+<p>Voilà 25 ans que je baigne dans cet univers, et nombre de mes amis sont sourds.</p>
+</div>
+</section>
+
 <section class="wrap" aria-labelledby="t-faq">
 <h2 id="t-faq">Vos <em>questions</em></h2>
 <div class="faq">
@@ -263,12 +285,15 @@ var TEL='33650645913', MAIL='contact@interprete42.fr', OUTIL='https://claude.ai/
 var qs=new URLSearchParams(location.search), SRC=(qs.get('src')||qs.get('utm_source')||'').slice(0,40);
 var f=document.getElementById('form'), err=document.getElementById('err'), via='mail';
 f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via;});});
+var d0=new Date(), today=new Date(d0-d0.getTimezoneOffset()*60000).toISOString().slice(0,10);f.elements.date.min=today;
 function val(n){var e=f.elements[n];return e?(e.value||'').trim():'';}
 function radio(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
 function dateFr(s){if(!s)return'';var d=new Date(s+'T12:00:00');return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
 f.addEventListener('submit',function(e){
 e.preventDefault();
+if(val('date')&&val('date')<today){err.textContent='Cette date est passée. Pouvez-vous la vérifier ?';f.elements.date.focus();return;}
 if(!val('date')||!val('nom')){err.textContent='Il me faut au moins la date et votre nom.';(val('date')?f.elements.nom:f.elements.date).focus();return;}
+if(via==='mail'&&!val('contact')){err.textContent='Comment puis-je vous répondre ? Indiquez un téléphone ou un e-mail.';f.elements.contact.focus();return;}
 err.textContent='';
 var visio=f.elements.visio.checked, L=[];
 L.push("Bonjour Karine, voici ma demande d'interprète (via interprete42.fr) :");
@@ -293,7 +318,7 @@ body:JSON.stringify({access_key:W3F,subject:subj,from_name:'interprete42.fr',Dem
 var ok=r.ok&&(j.success===true||j.success==='true');
 if(!ok&&window.console)console.warn('Envoi formulaire :',r.status,j);return ok;});})
 .catch(function(e){if(window.console)console.warn('Envoi formulaire :',e);return false;});
-function merci(){var ok=document.getElementById('ok');ok.textContent='Merci ! Votre demande est bien partie (réf. '+ref+'). Je vous réponds sous 24 h.';ok.hidden=false;ok.scrollIntoView({block:'center'});}
+function merci(texte){var ok=document.getElementById('ok');ok.textContent=texte||'Merci ! Votre demande est bien partie (réf. '+ref+'). Je vous réponds sous 24 h en semaine.';ok.hidden=false;ok.scrollIntoView({block:'center'});}
 if(via==='mail'){
 var b=f.querySelector('button[data-via="mail"]'), lab=b.textContent; b.disabled=true; b.textContent='Envoi en cours…';
 copie.then(function(ok){b.disabled=false;b.textContent=lab;
@@ -302,7 +327,7 @@ else{err.innerHTML='';err.appendChild(document.createTextNode("L'envoi n'a pas a
 var a=document.createElement('a');a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(t);a.textContent='écrivez-moi à '+MAIL;err.appendChild(a);err.appendChild(document.createTextNode('.'));}});
 return;}
 var u=via==='sms'?'sms:+'+TEL+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t):'https://wa.me/'+TEL+'?text='+encodeURIComponent(t);
-merci();
+merci('Dernière étape : appuyez sur Envoyer dans '+(via==='sms'?'vos SMS':'WhatsApp')+' (réf. '+ref+'). Je vous réponds ensuite sous 24 h en semaine.');
 setTimeout(function(){window.location.href=u;},400);
 });
 fetch('dispo.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
