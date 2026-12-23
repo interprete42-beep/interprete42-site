@@ -10,6 +10,7 @@
 <meta property="og:title" content="Karine Lasne, interprète LSF · français">
 <meta property="og:description" content="Interprète LSF diplômée depuis 2007, à Saint-Étienne, Lyon et dans toute l'Auvergne-Rhône-Alpes. Demande en une minute, réponse sous 24 h.">
 <meta property="og:url" content="https://interprete42.fr/">
+<meta property="og:image" content="https://interprete42.fr/img/karine-lasne.jpg">
 <meta name="theme-color" content="#3B1640">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B1640'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' text-anchor='middle' fill='%23D8B979'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +42,7 @@ main{display:flex;flex-direction:column;gap:clamp(48px,7vw,80px);padding:clamp(4
 .hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .hero-txt{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}
 .kicker{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--or);font-weight:600}
-.hero h1{font-size:clamp(48px,8vw,76px);line-height:1}
+.hero h1{font-size:clamp(46px,4.6vw,60px);line-height:1}
 .hero h1 em{color:var(--lilas)}
 .hero p{margin:0;font-size:clamp(18px,2.2vw,21px);color:#E4D6EC;max-width:34ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
@@ -112,14 +113,28 @@ footer .nm{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:28px;c
 footer a{color:#E4D6EC;display:inline-flex;align-items:center;min-height:48px}footer a:hover{color:#fff}
 footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.who{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center}
+.who img{width:clamp(100px,10vw,124px);height:auto;border-radius:50%;border:3px solid var(--or)}
+.who h1{flex:1 1 240px;min-width:0}
+.hero h1 .sub{display:block;font-family:Jost,system-ui,sans-serif;font-style:normal;font-size:clamp(19px,2.4vw,24px);line-height:1.3;color:var(--or);margin-top:10px}
+a.tile{text-decoration:none;color:inherit}a.tile:hover{border-color:var(--violette);color:inherit}
+.tile .go{color:var(--plum2);font-weight:600;font-size:16px;margin-top:auto;padding-top:6px}
+.pro{display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:#fff;border:1px solid var(--trait);border-radius:24px;padding:clamp(18px,3vw,32px)}
+.pro img{flex:1 1 240px;min-width:0;max-width:340px;width:100%;height:auto;border-radius:18px;margin:0 auto}
+.pro>div{flex:2 1 280px;min-width:0}
+.pro ul{padding-left:20px;color:var(--gris2)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,241,.96);border-top:1px solid var(--trait);z-index:5;display:none}
+.dock .btn{width:100%;min-height:52px}
+@media (max-width:900px){.dock.on{display:block}body{padding-bottom:76px}}
 </style>
 </head>
 <body>
 <header class="hero">
 <div class="wrap">
 <div class="hero-txt">
-<span class="kicker">Interprète LSF · français · diplômée en 2007</span>
-<h1>Karine <em>Lasne</em></h1>
+<span class="kicker">LSF ↔ français · diplômée en 2007</span>
+<div class="who"><img src="img/karine-lasne.jpg" alt="Karine Lasne souriante" width="480" height="480">
+<h1>Karine <em>Lasne</em><span class="sub">Interprète LSF à Saint-Étienne et Lyon</span></h1></div>
 <p>Je fais le lien entre Sourds et entendants, avec précision et beaucoup de chaleur. Saint-Étienne, Lyon et toute l'Auvergne-Rhône-Alpes.</p>
 <div class="hero-cta">
 <a class="btn btn-or" href="#demande">Demander une interprète</a>
@@ -132,7 +147,6 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 <div class="motto">
 <q>Des mots, des mains, et beaucoup de cœur.</q>
 <ul>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Interprète diplômée depuis 2007</li>
 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Experte près la Cour d'appel de Lyon (LSF)</li>
 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tenue au secret professionnel</li>
 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sur place ou à distance, en visio</li>
@@ -147,10 +161,10 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 <section class="wrap" aria-labelledby="t-acc">
 <h2 id="t-acc">Mes domaines <em>d'intervention</em></h2>
 <div class="tiles">
-<div class="tile"><b>Santé et social</b><span>Médecin, hôpital, assistante sociale</span></div>
-<div class="tile"><b>Démarches</b><span>Notaire, banque, mairie, avocat, tribunal</span></div>
-<div class="tile"><b>Travail et école</b><span>Réunion, entretien, formation, parents-profs</span></div>
-<div class="tile"><b>Moments de vie</b><span>Mariage, obsèques, fête, spectacle</span></div>
+<a class="tile" href="#demande" data-pour="Santé"><b>Santé et social</b><span>Médecin, hôpital, assistante sociale</span><span class="go" aria-hidden="true">Demander →</span></a>
+<a class="tile" href="#demande" data-pour="Démarche"><b>Démarches</b><span>Notaire, banque, mairie, avocat, tribunal</span><span class="go" aria-hidden="true">Demander →</span></a>
+<a class="tile" href="#demande"><b>Travail et école</b><span>Réunion, entretien, formation, parents-profs</span><span class="go" aria-hidden="true">Demander →</span></a>
+<a class="tile" href="#demande" data-pour="Moment de vie"><b>Moments de vie</b><span>Mariage, obsèques, fête, spectacle</span><span class="go" aria-hidden="true">Demander →</span></a>
 </div>
 </section>
 
@@ -244,6 +258,23 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 </form>
 </section>
 
+<section class="wrap" aria-labelledby="t-str">
+<div class="pro">
+<img src="img/karine-lasne-scene.jpg" alt="Karine Lasne signant, assise sur une scène" width="580" height="680" loading="lazy">
+<div>
+<h2 id="t-str">Employeurs, mairies, <em>tribunaux</em></h2>
+<p>Réunion, formation, conférence, cérémonie ou audience : je traduis pour vos équipes et vos publics.</p>
+<ul>
+<li>Devis gratuit, réponse sous 24 h en semaine</li>
+<li>Bons de commande, et Chorus Pro pour les structures publiques</li>
+<li>Experte près la Cour d'appel de Lyon (LSF)</li>
+</ul>
+<p><a class="btn btn-prune" href="#demande" data-qui="Une structure">Demander un devis</a></p>
+<p><a href="faq.html#structures">Les réponses pour les structures</a></p>
+</div>
+</div>
+</section>
+
 <section class="wrap" aria-labelledby="t-met">
 <h2 id="t-met">Mon métier, <em>en clair</em></h2>
 <div class="tiles">
@@ -273,6 +304,8 @@ footer .wrap>div{display:flex;flex-direction:column;gap:4px}
 <p><a class="btn btn-line" href="faq.html">Toutes les réponses : prix, qui paie, réservation</a></p>
 </section>
 </main>
+
+<div class="dock" id="dock"><a class="btn btn-prune" href="#demande">Demander une interprète</a></div>
 
 <footer>
 <div class="wrap">
@@ -332,6 +365,12 @@ var u=via==='sms'?'sms:+'+TEL+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+
 merci('Dernière étape : appuyez sur Envoyer dans '+(via==='sms'?'vos SMS':'WhatsApp')+' (réf. '+ref+'). Je vous réponds ensuite sous 24 h en semaine.');
 setTimeout(function(){window.location.href=u;},400);
 });
+document.querySelectorAll('[data-pour],[data-qui]').forEach(function(a){a.addEventListener('click',function(){
+var n=a.dataset.pour?'pour':'qui', v=a.dataset.pour||a.dataset.qui;
+f.querySelectorAll('input[name="'+n+'"]').forEach(function(i){if(i.value===v)i.checked=true;});});});
+if(window.IntersectionObserver){var seen={}, dock=document.getElementById('dock'), hero=document.querySelector('.hero'), zone=document.getElementById('demande');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target===hero?'h':'d']=e.isIntersecting;});dock.classList.toggle('on',!seen.h&&!seen.d);});
+io.observe(hero);io.observe(zone);}
 fetch('dispo.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
 if(!d||!d.jours||!d.jours.length)return;
 var W=document.getElementById('weeks'), cls={L:'libre',C:'charge',X:'complet'}, lab={L:'libre',C:'chargé',X:'complet'};
