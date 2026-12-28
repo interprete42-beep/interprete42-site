@@ -129,11 +129,13 @@ a.tile{text-decoration:none;color:inherit}a.tile:hover{border-color:var(--violet
 @media (max-width:900px){.dock.on{display:block}body{padding-bottom:76px}}
 .video{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:20px 0 0;color:var(--gris);font-size:16px}
 .video .btn{text-align:center;padding:8px 22px}
+.hero .espace{display:block;width:fit-content;margin:-28px 0 8px auto;padding:10px 0;min-height:44px;color:inherit;font-weight:600;text-underline-offset:4px}
 a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 </style>
 </head>
 <body>
 <header class="hero">
+<div class="wrap"><a class="espace" href="https://client.interprete42.fr">Déjà client ? Mon espace</a></div>
 <div class="wrap">
 <div class="hero-txt">
 <span class="kicker">LSF ↔ français · diplômée en 2007</span>
@@ -360,16 +362,19 @@ body:JSON.stringify({access_key:W3F,subject:subj,from_name:'interprete42.fr',Dem
 var ok=r.ok&&(j.success===true||j.success==='true');
 if(!ok&&window.console)console.warn('Envoi formulaire :',r.status,j);return ok;});})
 .catch(function(e){if(window.console)console.warn('Envoi formulaire :',e);return false;});
+// Prévient Karine sur son téléphone qu'une demande vient de partir. Rien du formulaire n'est transmis ici.
+function prevenir(){try{navigator.sendBeacon('https://client.interprete42.fr/formulaire');}catch(e){}}
 function merci(texte){var ok=document.getElementById('ok');ok.textContent=texte||'Merci ! Votre demande est bien partie (réf. '+ref+'). Je vous réponds sous 24 h en semaine.';ok.hidden=false;ok.scrollIntoView({block:'center'});}
 if(via==='mail'){
 var b=f.querySelector('button[data-via="mail"]'), lab=b.textContent; b.disabled=true; b.textContent='Envoi en cours…';
 copie.then(function(ok){b.disabled=false;b.textContent=lab;
-if(ok){merci();f.reset();}
+if(ok){prevenir();merci();f.reset();}
 else{err.innerHTML='';err.appendChild(document.createTextNode("L'envoi n'a pas abouti. Utilisez WhatsApp ou SMS ci-dessous, ou "));
 var a=document.createElement('a');a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(t);a.textContent='écrivez-moi à '+MAIL;err.appendChild(a);err.appendChild(document.createTextNode('.'));}});
 return;}
 var u=via==='sms'?'sms:+'+TEL+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t):'https://wa.me/'+TEL+'?text='+encodeURIComponent(t);
 merci('Dernière étape : appuyez sur Envoyer dans '+(via==='sms'?'vos SMS':'WhatsApp')+' (réf. '+ref+'). Je vous réponds ensuite sous 24 h en semaine.');
+prevenir();
 setTimeout(function(){window.location.href=u;},400);
 });
 document.querySelectorAll('[data-pour],[data-qui]').forEach(function(a){a.addEventListener('click',function(){
