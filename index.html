@@ -75,10 +75,11 @@ main{display:flex;flex-direction:column;gap:clamp(48px,7vw,80px);padding:clamp(4
 .dispo p{margin:0;color:var(--gris)}
 .weeks{display:flex;flex-wrap:wrap;gap:20px}
 .week{flex:1 1 250px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.day{display:flex;flex-direction:column;gap:5px;text-align:center;font-size:14px;color:var(--gris);line-height:1.2}
+.day{background:none;border:0;padding:4px 0;font:inherit;cursor:pointer;border-radius:10px;display:flex;flex-direction:column;gap:5px;text-align:center;font-size:14px;color:var(--gris);line-height:1.2}
+.day:hover{background:var(--lilas2)}.maj{font-size:14px}
 .day b{display:block;font-size:18px;color:var(--encre)}
 .slot{height:30px;border-radius:8px}
-.libre{background:var(--vert)}.charge{background:var(--or)}.complet{background:#DDD3DF}
+.libre{background:var(--vert)}.charge{background:var(--or)}.complet{background:repeating-linear-gradient(45deg,#8C6A93 0 5px,#C9B3CF 5px 10px)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--gris2)}
 .legend span{display:flex;align-items:center;gap:8px}
 .legend i{width:16px;height:16px;border-radius:4px}
@@ -199,9 +200,11 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 </div>
 <div class="dispo" id="dispo" hidden>
 <h2>Mes prochaines <em>disponibilités</em></h2>
-<p>Mis à jour chaque matin. Votre rendez-vous tombe un jour chargé ? Demandez quand même, je m'organise souvent.</p>
+<p>Pour vous aider à choisir un moment. <strong>Un créneau pris n’est pas un non</strong> : demandez quand même, je peux souvent m’arranger, surtout en cas d’urgence. Touchez un jour pour le reporter dans votre demande.</p>
 <div class="weeks" id="weeks"></div>
-<div class="legend"><span><i class="libre"></i>Libre</span><span><i class="charge"></i>Chargé</span><span><i class="complet"></i>Complet</span><span>En haut le matin, en bas l'après-midi</span></div>
+<div class="legend"><span><i class="libre"></i>Libre</span><span><i class="charge"></i>Déjà un peu pris</span><span><i class="complet"></i>Très pris, à voir ensemble</span><span>En haut le matin, en bas l’après-midi</span></div>
+<p class="maj" id="maj"></p>
+
 </div>
 </section>
 
@@ -406,17 +409,18 @@ if(window.IntersectionObserver){var seen={}, dock=document.getElementById('dock'
 var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target===hero?'h':'d']=e.isIntersecting;});dock.classList.toggle('on',!seen.h&&!seen.d);});
 io.observe(hero);io.observe(zone);}
 fetch('dispo.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
-if(!d||!d.jours||!d.jours.length)return;
-var W=document.getElementById('weeks'), cls={L:'libre',C:'charge',X:'complet'}, lab={L:'libre',C:'chargé',X:'complet'};
-for(var w=0;w<d.jours.length;w+=5){
-var wk=document.createElement('div');wk.className='week';
-d.jours.slice(w,w+5).forEach(function(j){
-var dt=new Date(j.date+'T12:00:00'), el=document.createElement('div');el.className='day';
+if(!d||!d.jours||!d.jours.length||Date.now()-new Date(d.maj+'T00:00:00')>5*864e5)return;
+var W=document.getElementById('weeks'), cls={L:'libre',C:'charge',X:'complet'}, lab={L:'libre',C:'déjà un peu pris',X:'très pris, à voir ensemble'}, wk, prev=9;
+d.jours.filter(function(j){return j.date>=today;}).forEach(function(j){
+var dt=new Date(j.date+'T12:00:00'), col=dt.getDay(), el=document.createElement('button');el.type='button';el.className='day';
+if(col<=prev){wk=document.createElement('div');wk.className='week';W.appendChild(wk);}prev=col;el.style.gridColumnStart=col;
 var dow=dt.toLocaleDateString('fr-FR',{weekday:'short'}), num=dt.getDate();
 var top=document.createElement('span');top.textContent=dow;var b=document.createElement('b');b.textContent=num;top.appendChild(b);el.appendChild(top);
-[['matin',j.am],['après-midi',j.pm]].forEach(function(p){var s=document.createElement('span');s.className='slot '+(cls[p[1]]||'complet');s.setAttribute('role','img');s.setAttribute('aria-label',dow+' '+num+' '+p[0]+' : '+(lab[p[1]]||'complet'));el.appendChild(s);});
+var txt=[];[['matin',j.am],['après-midi',j.pm]].forEach(function(p){var s=document.createElement('span');s.className='slot '+(cls[p[1]]||'complet');txt.push(p[0]+' '+(lab[p[1]]||lab.X));el.appendChild(s);});
+el.setAttribute('aria-label',dateFr(j.date)+' : '+txt.join(', ')+'. Choisir ce jour');
+el.addEventListener('click',function(){var f=document.getElementById('form');f.elements.sansdate.checked=false;f.elements.date.disabled=f.elements.heure.disabled=false;f.elements.date.value=j.date;document.getElementById('demande').scrollIntoView({block:'start'});});
 wk.appendChild(el);});
-W.appendChild(wk);}
+document.getElementById('maj').textContent='Mis à jour le '+new Date(d.maj+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+'.';
 document.getElementById('dispo').hidden=false;
 }).catch(function(){});
 })();
