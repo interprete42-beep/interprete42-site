@@ -73,8 +73,18 @@ blockquote{margin:12px 0;padding:14px 20px;border-left:4px solid var(--laiton);b
 .qui{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:12px}
 .qui img{border-radius:50%;object-fit:cover;border:3px solid var(--or)}
 .qui>div{flex:1 1 280px}
-.frise{list-style:none;padding:0 0 0 20px;border-left:3px solid var(--or)}
-.frise strong{display:block;color:var(--prune)}
+.fr{display:grid;gap:12px;margin-top:16px}
+.fr>div{border-radius:20px;padding:18px 20px}
+.fr-a{background:var(--lilas2)}
+.fr-b{background:var(--prune);color:var(--papier);border-top:6px solid var(--laiton)}
+.fr strong{display:block;color:var(--violette);font-size:16px}
+.fr>div>b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:26px;color:var(--prune);line-height:1.2}
+.fr span{display:block;font-size:16px}
+.fr .fr-b strong,.fr>.fr-b>b{color:var(--or)}.fr>.fr-b>b{font-size:40px}
+.fr ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.fr li{margin:0;padding:10px 14px;border-radius:12px;background:var(--plum2);font-size:16px}
+@media(min-width:600px){.fr{grid-template-columns:1fr 1fr}.fr-b{grid-column:1/-1}.fr ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:600px) and (max-width:799px){.fr ul{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.menu .court{display:none}}
 </style>
 </head>
@@ -106,7 +116,12 @@ blockquote{margin:12px 0;padding:14px 20px;border-left:4px solid var(--laiton);b
 <p>À compter du 1er janvier 2027, je suis également titulaire, pour le département de la Loire, du marché d’interprétation en LSF de la DSDEN, les services départementaux de l’Éducation nationale (lot&nbsp;42).</p>
 </section>
 <section class="wrap"><h2>En <em>bref</em></h2>
-<ul class="frise"><li><strong>2007</strong> Master 2 d’interprétariat LSF-français, Lille</li><li><strong>2007-2009</strong> Interprète à Bourg-en-Bresse</li><li><strong>2009-2012</strong> Interprète à l’association CLES, Saint-Étienne</li><li><strong>Depuis 2012</strong> En libéral, Saint-Étienne et Lyon</li><li><strong>2012-2024</strong> Associée chez Signes et Formations</li><li><strong>2024-2025</strong> Associée à La Signerie</li><li><strong>À partir de 2027</strong> Titulaire du marché de la DSDEN pour la Loire</li></ul>
+<div class="fr">
+<div class="fr-a"><strong>2007</strong><b>Diplômée</b><span>Master 2 d’interprétariat LSF-français, Lille</span></div>
+<div class="fr-a"><strong>2007-2012</strong><b>Salariée</b><span>Bourg-en-Bresse, puis l’association CLES à Saint-Étienne</span></div>
+<div class="fr-b"><strong>Depuis 2012</strong><b>Indépendante</b><span>En libéral, à Saint-Étienne et Lyon</span>
+<ul><li><strong>2012-2024</strong> Associée chez Signes et Formations</li><li><strong>2018</strong> Experte près la cour d’appel de Lyon</li><li><strong>2024-2025</strong> Associée à La Signerie</li><li><strong>2027</strong> Titulaire du marché de la DSDEN pour la Loire</li></ul></div>
+</div>
 </section>
 <section class="wrap"><div class="cta"><h2>Travaillons <em>ensemble</em></h2>
 <a class="btn btn-prune" href="./#demande">Demander une interprète</a>
