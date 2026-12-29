@@ -70,26 +70,44 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 h2{font-size:clamp(26px,3.5vw,32px)}
 li{margin-bottom:6px}
 blockquote{margin:12px 0;padding:14px 20px;border-left:4px solid var(--laiton);background:#fff}
+main{max-width:1000px}
+.arts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.art{position:relative;margin:0;background:#fff;border:1px solid var(--trait);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(59,22,64,.06);transition:transform .2s,box-shadow .2s}
+.art:hover,.art:focus-within{transform:translateY(-3px);box-shadow:0 10px 26px rgba(59,22,64,.14)}
+.art .pic{display:flex;align-items:center;justify-content:center;height:112px;background:var(--lilas2);color:var(--prune);border-bottom:3px solid var(--or)}
+.art:nth-child(2) .pic,.art:nth-child(3) .pic{background:var(--lilas)}
+.art .txt{padding:22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.art p{margin:0;color:var(--gris2)}
+.art .cat{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7D5F22}
+.art h2{font-size:25px;line-height:1.2;margin:0}
+.art h2 a{color:var(--prune);text-decoration:none}
+.art h2 a::after{content:"";position:absolute;inset:0}
+.art .lire{display:flex;justify-content:space-between;margin-top:auto;padding-top:10px;font-size:16px;font-weight:600;color:var(--plum2)}
+@media (max-width:640px){.arts{grid-template-columns:1fr}.art .pic{height:88px}}
+@media (prefers-reduced-motion:reduce){.art{transition:none}.art:hover{transform:none}}
 </style>
 </head>
 <body>
 <header class="top">
-<div class="wrap" style="max-width:808px">
+<div class="wrap" style="max-width:1000px">
 <nav class="menu" aria-label="Pages du site"><a href="structures.html">Employeurs et mairies</a><a href="zones.html">Zones</a><a href="faq.html">Questions</a><a href="reperes.html" aria-current="page">Repères</a></nav>
 <a class="back" href="./">← Karine Lasne, interprète LSF</a>
 <h1><em>Repères</em></h1>
-<p>Des réponses vérifiées sur la langue des signes et l’interprétation, avec leurs sources.</p>
+<p>Des réponses aux questions que l’on me pose souvent sur la langue des signes et l’interprétation, vérifiées et accompagnées de leurs sources.</p>
 </div>
 </header>
 <main>
-<section class="wrap"><h2><a href="accueil-sourds-services-publics.html">Accueil des personnes sourdes dans les services publics&nbsp;: ce qui change au 1er mars 2027</a></h2>
-<p>Ce qu’une personne sourde peut demander, et les solutions que le service peut proposer.</p></section>
-<section class="wrap"><h2><a href="interprete-lsf-travail-qui-paie.html">Salarié sourd&nbsp;: qui organise et qui paie l’interprète LSF au travail&nbsp;?</a></h2>
-<p>Ce que demande la loi à l’employeur, et les aides qui existent.</p></section>
-<section class="wrap"><h2><a href="interprete-lsf-codeur-lpc-transcription.html">Interprète LSF, codeur LPC, transcription écrite&nbsp;: quelle différence&nbsp;?</a></h2>
-<p>Trois solutions, et comment savoir laquelle demander.</p></section>
-<section class="wrap"><h2><a href="preparer-rendez-vous-interprete-lsf.html">Comment préparer un rendez-vous ou une réunion avec un interprète LSF&nbsp;?</a></h2>
-<p>Les informations à envoyer, la place de chacun et le rythme de l’échange.</p></section>
+<div class="wrap">
+<ul class="arts">
+<li class="art"><span class="pic"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 24 8l18 10H6Z"/><path d="M11 22v14M20 22v14M28 22v14M37 22v14M6 40h36"/></svg></span><div class="txt"><p class="cat">Services publics</p><h2><a href="accueil-sourds-services-publics.html">Accueil des sourds : ce qui change au 1er mars 2027</a></h2><p>Une mairie, un hôpital, une administration : voici ce que vous pourrez leur demander, et comment le formuler.</p><p class="lire"><span>3 min de lecture</span><span aria-hidden="true">Lire →</span></p></div></li>
+<li class="art"><span class="pic"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="15" width="36" height="25" rx="4"/><path d="M17 15v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M6 26h36"/></svg></span><div class="txt"><p class="cat">Au travail</p><h2><a href="interprete-lsf-travail-qui-paie.html">Salarié sourd : qui organise et qui paie l’interprète ?</a></h2><p>Ce que la loi demande à l’employeur, les aides qui existent et la démarche à suivre.</p><p class="lire"><span>2 min de lecture</span><span aria-hidden="true">Lire →</span></p></div></li>
+<li class="art"><span class="pic"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h24v18H20l-8 7v-7H8Z"/><path d="M32 18h8v18h-4v6l-7-6H20v-4"/></svg></span><div class="txt"><p class="cat">Comprendre</p><h2><a href="interprete-lsf-codeur-lpc-transcription.html">Interprète LSF, codeur LPC, transcription : quelle différence ?</a></h2><p>Toutes les personnes sourdes n’ont pas les mêmes besoins, et il vaut mieux le savoir avant de réserver.</p><p class="lire"><span>2 min de lecture</span><span aria-hidden="true">Lire →</span></p></div></li>
+<li class="art"><span class="pic"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 19h32M16 6v8M32 6v8M17 29l5 5 10-10"/></svg></span><div class="txt"><p class="cat">Se préparer</p><h2><a href="preparer-rendez-vous-interprete-lsf.html">Préparer un rendez-vous ou une réunion avec un interprète</a></h2><p>Les informations à envoyer, la place de chacun et le bon rythme pour que l’échange reste naturel.</p><p class="lire"><span>2 min de lecture</span><span aria-hidden="true">Lire →</span></p></div></li>
+</ul>
+</div>
+<section class="wrap"><div class="cta"><h2>Une question qui n’est pas traitée ici&nbsp;?</h2>
+<a class="btn btn-prune" href="./#demande">Écrivez-moi</a>
+<a href="faq.html">ou consultez les questions fréquentes</a></div></section>
 </main>
 <footer>
 <div class="wrap">
