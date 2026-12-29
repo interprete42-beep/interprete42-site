@@ -1,0 +1,48 @@
+name: Disponibilités
+
+on:
+  schedule:
+    - cron: "17 4-20 * * *"   # toutes les heures, en journée (heure UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: disponibilites
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Paris
+      ICS_URL: ${{ secrets.ICS_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Lire l'agenda et écrire dispo.json
+        run: |
+          set -euo pipefail
+          if [ -z "$ICS_URL" ]; then
+            echo "::notice::Secret ICS_URL absent : rien à faire."
+            exit 0
+          fi
+          pip install -q icalendar==7.3.3 recurring-ical-events==3.10.3
+          python scripts/ical_dispo.py > "$RUNNER_TEMP/occupe.txt"
+          python scripts/dispo.py < "$RUNNER_TEMP/occupe.txt" > "$RUNNER_TEMP/dispo.json"
+          cp "$RUNNER_TEMP/dispo.json" dispo.json
+      - name: Publier si le calendrier a changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- dispo.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Disponibilités à jour" dispo.json
+          git push -q
+          # un envoi fait par une automatisation ne reconstruit pas le site tout seul
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
