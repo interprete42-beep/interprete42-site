@@ -77,6 +77,8 @@ main{display:flex;flex-direction:column;gap:clamp(48px,7vw,80px);padding:clamp(4
 .week{flex:1 1 250px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .day{background:none;border:0;padding:4px 0;font:inherit;cursor:pointer;border-radius:10px;display:flex;flex-direction:column;gap:5px;text-align:center;font-size:14px;color:var(--gris);line-height:1.2}
 .day:hover{background:var(--lilas2)}.maj{font-size:14px}
+.adr{list-style:none;margin:0;padding:4px;background:#fff;border:1px solid var(--champ);border-radius:12px}.adr[hidden]{display:none}
+.adr li{min-height:48px;display:flex;align-items:center;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:16px}.adr li:hover,.adr li[aria-selected=true]{background:var(--lilas)}
 .day b{display:block;font-size:18px;color:var(--encre)}
 .slot{height:30px;border-radius:8px}
 .libre{background:var(--vert)}.charge{background:var(--or)}.complet{background:repeating-linear-gradient(45deg,#8C6A93 0 5px,#C9B3CF 5px 10px)}
@@ -88,9 +90,9 @@ main{display:flex;flex-direction:column;gap:clamp(48px,7vw,80px);padding:clamp(4
 .col{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:22px}
 fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:8px}
 legend{font-weight:600;color:var(--prune);padding:0;margin-bottom:8px}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row3 label:first-child{grid-column:1/-1}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}.row3 label:first-child{grid-column:1/-1}.row2{grid-template-columns:1fr}}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
 @media (max-width:420px){.row3{grid-template-columns:1fr}}
 label.f{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--gris)}
 input[type=text],input[type=date],input[type=time],select,textarea{width:100%;min-height:50px;border:1px solid var(--champ);border-radius:12px;padding:0 14px;font:inherit;font-size:17px;background:#fff;color:var(--encre)}
@@ -225,7 +227,9 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 <fieldset>
 <legend>Où ?</legend>
 <label class="sr" for="lieu">Adresse ou ville</label>
-<input type="text" id="lieu" name="lieu" placeholder="Adresse ou ville" autocomplete="street-address">
+<input type="text" id="lieu" name="lieu" placeholder="Adresse ou ville" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="adr" aria-autocomplete="list">
+<ul class="adr" id="adr" role="listbox" aria-label="Adresses proposées" hidden></ul>
+<span class="hint">Choisissez une adresse proposée, ou écrivez la vôtre.</span>
 <label class="check"><input type="checkbox" name="visio">À distance, en visio</label>
 </fieldset>
 <fieldset>
@@ -354,6 +358,37 @@ f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('c
 var d0=new Date(), today=new Date(d0-d0.getTimezoneOffset()*60000).toISOString().slice(0,10);f.elements.date.min=today;
 f.elements.sansdate.addEventListener('change',function(){var d=f.elements.date;d.disabled=this.checked;if(this.checked){d.value='';f.elements.heure.value='';}f.elements.heure.disabled=this.checked;});
 f.addEventListener('reset',function(){f.elements.date.disabled=f.elements.heure.disabled=false;});
+// Recherche d'adresse (Base Adresse Nationale, IGN) : une aide, la saisie libre reste possible.
+(function(){
+var i=f.elements.lieu, L=document.getElementById('adr'), t, ctl, sel=-1;
+function ferme(){L.hidden=true;L.textContent='';sel=-1;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant');}
+function choisit(li){clearTimeout(t);if(ctl)ctl.abort();i.value=li.textContent;ferme();}
+i.addEventListener('input',function(){
+clearTimeout(t);if(ctl)ctl.abort();var q=i.value.trim();
+if(q.length<4||f.elements.visio.checked){ferme();return;}
+t=setTimeout(function(){
+ctl=window.AbortController?new AbortController():null;
+fetch('https://data.geopf.fr/geocodage/search/?autocomplete=1&limit=8&index=address,poi&lat=45.44&lon=4.39&q='+encodeURIComponent(q.slice(0,200)),{signal:ctl?ctl.signal:undefined})
+.then(function(r){return r.ok?r.json():null;}).then(function(d){
+ferme();if(!d||!d.features||i.value.trim()!==q||document.activeElement!==i)return;
+// Adresses et lieux (mairie, hôpital...) ; on garde le numéro tapé quand seule la rue est connue.
+var num=(q.match(/^\d+( ?(bis|ter))?(?= )/i)||[''])[0], vus=[];
+d.features.forEach(function(x){var p=x.properties,v;
+if(p.score<0.4||vus.length>=5)return;
+if(p._type==='poi'){if((p.category||[]).indexOf('transport')>=0||!p.toponym)return;v=p.toponym+', '+[].concat(p.postcode||'')[0]+' '+[].concat(p.city||'')[0];}
+else{v=p.label+(p.type==='municipality'?' ('+p.postcode+')':'');if(num&&p.type==='street')v=num+' '+v;}
+if(vus.indexOf(v)>=0)return;vus.push(v);
+var li=document.createElement('li');li.id='adr'+vus.length;li.setAttribute('role','option');li.textContent=v;
+li.addEventListener('pointerdown',function(e){e.preventDefault();});li.addEventListener('click',function(){choisit(li);});L.appendChild(li);});
+if(!vus.length)return;
+L.hidden=false;i.setAttribute('aria-expanded','true');}).catch(function(){});},300);});
+i.addEventListener('keydown',function(e){
+if(L.hidden)return;var o=L.children;
+if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:sel<0?0:-1)+o.length)%o.length;for(var k=0;k<o.length;k++)o[k].setAttribute('aria-selected',k===sel);i.setAttribute('aria-activedescendant',o[sel].id);}
+else if(e.key==='Enter'&&sel>=0){e.preventDefault();choisit(o[sel]);}
+else if(e.key==='Escape')ferme();});
+i.addEventListener('blur',ferme);f.addEventListener('reset',ferme);
+})();
 function val(n){var e=f.elements[n];return e?(e.value||'').trim():'';}
 function radio(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
 function dateFr(s){if(!s)return'';var d=new Date(s+'T12:00:00');return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
