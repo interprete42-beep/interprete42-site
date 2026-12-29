@@ -137,11 +137,12 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 .hero .bar{justify-content:space-between;gap:0 24px;margin:-28px auto 20px}
 @media (max-width:420px){.menu{gap:0 14px}.menu a{font-size:15px}.hero .bar .espace{font-size:16px}}
 .hero .bar .espace{margin:0 0 0 auto}
+@media(max-width:420px){.menu .court{display:none}}
 </style>
 </head>
 <body>
 <header class="hero">
-<div class="wrap bar"><nav class="menu" aria-label="Pages du site"><a href="structures.html">Employeurs et mairies</a><a href="zones.html">Zones</a><a href="faq.html">Questions</a><a href="reperes.html">Repères</a></nav><a class="espace" href="https://client.interprete42.fr">Déjà client ? Mon espace</a></div>
+<div class="wrap bar"><nav class="menu" aria-label="Pages du site"><a href="structures.html">Employeurs<span class="court"> et mairies</span></a><a href="zones.html">Zones</a><a href="faq.html">Questions</a><a href="reperes.html">Repères</a></nav><a class="espace" href="https://client.interprete42.fr">Déjà client ? Mon espace</a></div>
 <div class="wrap">
 <div class="hero-txt">
 <span class="kicker">LSF ↔ français · diplômée en 2007</span>
@@ -208,6 +209,7 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 <label class="f">Heure<input type="time" name="heure" step="900"></label>
 <label class="f">Durée<select name="duree"><option>Environ 1 h</option><option selected>Environ 2 h</option><option>Une demi-journée</option><option>La journée</option><option>Je ne sais pas</option></select></label>
 </div>
+<label class="check"><input type="checkbox" name="sansdate">Date pas encore fixée</label>
 </fieldset>
 <fieldset>
 <legend>Où ?</legend>
@@ -237,16 +239,6 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 </div>
 </fieldset>
 <fieldset>
-<legend>Vous m'avez connue par… <span style="font-weight:400;color:var(--gris)">(facultatif)</span></legend>
-<div class="chips">
-<label><input type="radio" name="via" value="Google"><span>Google</span></label>
-<label><input type="radio" name="via" value="Bouche-à-oreille"><span>Bouche-à-oreille</span></label>
-<label><input type="radio" name="via" value="Association"><span>Une association</span></label>
-<label><input type="radio" name="via" value="Professionnel"><span>Un professionnel</span></label>
-<label><input type="radio" name="via" value="Réseaux sociaux"><span>Réseaux sociaux</span></label>
-</div>
-</fieldset>
-<fieldset>
 <legend>Vos coordonnées</legend>
 <div class="row2">
 <label class="sr" for="nom">Nom et prénom</label>
@@ -256,6 +248,16 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 </div>
 <label class="sr" for="mot">Un petit mot</label>
 <textarea id="mot" name="mot" placeholder="Un petit mot (facultatif). Inutile de donner des détails médicaux, on en parlera ensemble."></textarea>
+</fieldset>
+<fieldset>
+<legend>Vous m'avez connue par… <span style="font-weight:400;color:var(--gris)">(facultatif)</span></legend>
+<div class="chips">
+<label><input type="radio" name="via" value="Google"><span>Google</span></label>
+<label><input type="radio" name="via" value="Bouche-à-oreille"><span>Bouche-à-oreille</span></label>
+<label><input type="radio" name="via" value="Association"><span>Une association</span></label>
+<label><input type="radio" name="via" value="Professionnel"><span>Un professionnel</span></label>
+<label><input type="radio" name="via" value="Réseaux sociaux"><span>Réseaux sociaux</span></label>
+</div>
 </fieldset>
 <div class="err" id="err" role="alert"></div>
 <div class="ok" id="ok" role="status" hidden></div>
@@ -281,6 +283,7 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 <li>Bons de commande, et Chorus Pro pour les structures publiques</li>
 <li>Experte près la Cour d'appel de Lyon (LSF)</li>
 </ul>
+<p>Titulaire du marché d’interprétation en LSF de la DSDEN de la Loire à compter de 2027. Ils m’ont fait confiance : le centre hospitalier du Forez, la Croix-Rouge française, l’UDAF, Compass Group ou Auchan. <a href="mon-parcours.html">Mon parcours</a></p>
 <p><a class="btn btn-prune" href="#demande" data-qui="Une structure">Demander un devis</a></p>
 <p><a href="structures.html">Pour les employeurs, mairies et services publics</a></p>
 <p><a href="faq.html#structures">Les réponses pour les structures</a></p>
@@ -338,18 +341,21 @@ var qs=new URLSearchParams(location.search), SRC=(qs.get('src')||qs.get('utm_sou
 var f=document.getElementById('form'), err=document.getElementById('err'), via='mail';
 f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via;});});
 var d0=new Date(), today=new Date(d0-d0.getTimezoneOffset()*60000).toISOString().slice(0,10);f.elements.date.min=today;
+f.elements.sansdate.addEventListener('change',function(){var d=f.elements.date;d.disabled=this.checked;if(this.checked){d.value='';f.elements.heure.value='';}f.elements.heure.disabled=this.checked;});
+f.addEventListener('reset',function(){f.elements.date.disabled=f.elements.heure.disabled=false;});
 function val(n){var e=f.elements[n];return e?(e.value||'').trim():'';}
 function radio(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
 function dateFr(s){if(!s)return'';var d=new Date(s+'T12:00:00');return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
 f.addEventListener('submit',function(e){
 e.preventDefault();
 if(val('date')&&val('date')<today){err.textContent='Cette date est passée. Pouvez-vous la vérifier ?';f.elements.date.focus();return;}
-if(!val('date')||!val('nom')){err.textContent='Il me faut au moins la date et votre nom.';(val('date')?f.elements.nom:f.elements.date).focus();return;}
+var sd=f.elements.sansdate.checked;
+if((!val('date')&&!sd)||!val('nom')){err.textContent='Il me faut au moins la date (ou cochez « Date pas encore fixée ») et votre nom.';(val('date')||sd?f.elements.nom:f.elements.date).focus();return;}
 if(via==='mail'&&!val('contact')){err.textContent='Comment puis-je vous répondre ? Indiquez un téléphone ou un e-mail.';f.elements.contact.focus();return;}
 err.textContent='';
 var visio=f.elements.visio.checked, L=[];
 L.push("Bonjour Karine, voici ma demande d'interprète (via interprete42.fr) :");
-L.push('Date : '+dateFr(val('date'))+(val('heure')?' à '+val('heure').replace(':','h'):''));
+L.push('Date : '+(dateFr(val('date'))||'à préciser')+(val('heure')?' à '+val('heure').replace(':','h'):''));
 L.push('Durée : '+val('duree'));
 L.push('Lieu : '+(visio?'À distance, en visio':(val('lieu')||'à préciser')));
 if(radio('pour'))L.push('Pour : '+radio('pour'));
@@ -361,7 +367,7 @@ var src=radio('via');if(src)L.push('Connue via : '+src);
 if(SRC)L.push('Origine : '+SRC);
 var ref='P-'+Date.now().toString(36).slice(-3).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase();
 L.push('Réf. : '+ref);
-var t=L.join('\n'), subj="Demande d'interprète - "+val('date')+' - '+val('nom'), canal={whatsapp:'WhatsApp',sms:'SMS',mail:'Site'}[via];
+var t=L.join('\n'), subj="Demande d'interprète - "+(val('date')||'date à préciser')+' - '+val('nom'), canal={whatsapp:'WhatsApp',sms:'SMS',mail:'Site'}[via];
 // Copie automatique par e-mail : c'est elle que l'outil relève tout seul. Le lien vers l'outil n'apparaît que dans cette copie.
 var ctl=window.AbortController?new AbortController():null; if(ctl)setTimeout(function(){ctl.abort();},12000);
 var copie=fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:via!=='mail',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},
