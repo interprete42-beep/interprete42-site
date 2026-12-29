@@ -50,7 +50,7 @@ main{display:flex;flex-direction:column;gap:clamp(48px,7vw,80px);padding:clamp(4
 .hero small{font-size:16px;color:#D9C6E6}
 .hero-side{flex:1 1 360px;min-width:0}
 .motto{background:var(--plum2);border-radius:24px;padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:18px}
-.motto q{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:clamp(28px,3.4vw,38px);line-height:1.15;color:var(--lilas);quotes:"« " " »"}
+.motto q{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:clamp(28px,3.4vw,38px);line-height:1.15;color:var(--lilas);quotes:"« " " »"}
 .motto ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:#E4D6EC}
 .motto li{display:flex;gap:10px;align-items:flex-start}
 .motto svg{flex:none;margin-top:4px}
@@ -151,13 +151,13 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 </head>
 <body>
 <header class="hero">
-<div class="wrap bar"><nav class="menu" aria-label="Pages du site"><a href="structures.html">Employeurs<span class="court"> et mairies</span></a><a href="zones.html">Zones</a><a href="faq.html">Questions</a><a href="reperes.html">Repères</a></nav><a class="espace" href="https://client.interprete42.fr">Déjà client ? Mon espace</a></div>
+<div class="wrap bar"><nav class="menu" aria-label="Pages du site"><a href="structures.html"><span>Employeurs<span class="court"> et mairies</span></span></a><a href="zones.html">Zones</a><a href="faq.html">Questions</a><a href="reperes.html">Repères</a></nav><a class="espace" href="https://client.interprete42.fr">Déjà client ? Mon espace</a></div>
 <div class="wrap">
 <div class="hero-txt">
 <span class="kicker">LSF ↔ français · diplômée en 2007</span>
 <div class="who"><img src="img/karine-lasne.jpg" alt="Karine Lasne souriante" width="480" height="480">
 <h1>Karine <em>Lasne</em><span class="sub">Interprète LSF à Saint-Étienne et Lyon</span></h1></div>
-<p>Je fais le lien entre Sourds et entendants, avec précision et beaucoup de chaleur. Saint-Étienne, Lyon et toute l'Auvergne-Rhône-Alpes.</p>
+<p>Je fais le lien entre Sourds et entendants, avec précision et beaucoup de chaleur. <span style="white-space:nowrap">Saint-Étienne</span>, Lyon et toute l'Auvergne-Rhône-Alpes.</p>
 <div class="hero-cta">
 <a class="btn btn-or" href="#demande">Demander une interprète</a>
 <a class="btn btn-ghost" href="https://wa.me/33650645913" target="_blank" rel="noopener">WhatsApp<span class="sr"> (nouvel onglet)</span></a>
@@ -170,6 +170,7 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 <q>Des mots, des mains, et beaucoup de cœur.</q>
 <ul>
 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Experte près la Cour d'appel de Lyon (LSF)</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Marché LSF de la DSDEN de la Loire à partir de 2027</li>
 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tenue au secret professionnel</li>
 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sur place ou à distance, en visio</li>
 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Devis gratuit, sans engagement</li>
@@ -265,14 +266,15 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 <textarea id="mot" name="mot" placeholder="Un petit mot (facultatif). Inutile de donner des détails médicaux, on en parlera ensemble."></textarea>
 </fieldset>
 <fieldset>
-<legend>Vous m'avez connue par… <span style="font-weight:400;color:var(--gris)">(facultatif)</span></legend>
-<div class="chips">
-<label><input type="radio" name="via" value="Google"><span>Google</span></label>
-<label><input type="radio" name="via" value="Bouche-à-oreille"><span>Bouche-à-oreille</span></label>
-<label><input type="radio" name="via" value="Association"><span>Une association</span></label>
-<label><input type="radio" name="via" value="Professionnel"><span>Un professionnel</span></label>
-<label><input type="radio" name="via" value="Réseaux sociaux"><span>Réseaux sociaux</span></label>
-</div>
+<legend><label for="via">Vous m'avez connue par…</label> <span style="font-weight:400;color:var(--gris)">(facultatif)</span></legend>
+<select id="via" name="via">
+<option value="">Choisir</option>
+<option value="Google">Google</option>
+<option value="Bouche-à-oreille">Bouche-à-oreille</option>
+<option value="Association">Une association</option>
+<option value="Professionnel">Un professionnel</option>
+<option value="Réseaux sociaux">Réseaux sociaux</option>
+</select>
 </fieldset>
 <div class="err" id="err" role="alert"></div>
 <div class="ok" id="ok" role="status" hidden></div>
@@ -282,6 +284,7 @@ a[target=_blank]::after{content:" ↗";content:" ↗" / "";font-size:.85em}
 <button class="btn btn-line" type="submit" data-via="sms">par SMS</button>
 </div>
 <span class="hint">« Envoyer » : votre demande part directement. Vous préférez garder une trace dans vos messages ? Choisissez WhatsApp ou SMS, le message s'ouvre tout rempli.</span>
+<span class="hint">En envoyant, vous acceptez que j'utilise ces informations pour répondre à votre demande. <a href="mentions-legales.html#donnees">Vos données et vos droits</a></span>
 </div>
 </div>
 </form>
@@ -409,7 +412,7 @@ if(radio('qui'))L.push('Demandé par : '+radio('qui'));
 L.push('Nom : '+val('nom'));
 if(val('contact'))L.push('Contact : '+val('contact'));
 if(val('mot'))L.push('Message : '+val('mot'));
-var src=radio('via');if(src)L.push('Connue via : '+src);
+var src=val('via');if(src)L.push('Connue via : '+src);
 if(SRC)L.push('Origine : '+SRC);
 var ref='P-'+Date.now().toString(36).slice(-3).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase();
 L.push('Réf. : '+ref);
