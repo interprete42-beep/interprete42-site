@@ -368,11 +368,19 @@ clearTimeout(t);if(ctl)ctl.abort();var q=i.value.trim();
 if(q.length<4||f.elements.visio.checked){ferme();return;}
 t=setTimeout(function(){
 ctl=window.AbortController?new AbortController():null;
-fetch('https://data.geopf.fr/geocodage/search/?autocomplete=1&limit=5&lat=45.44&lon=4.39&q='+encodeURIComponent(q.slice(0,200)),{signal:ctl?ctl.signal:undefined})
+fetch('https://data.geopf.fr/geocodage/search/?autocomplete=1&limit=8&index=address,poi&lat=45.44&lon=4.39&q='+encodeURIComponent(q.slice(0,200)),{signal:ctl?ctl.signal:undefined})
 .then(function(r){return r.ok?r.json():null;}).then(function(d){
-ferme();if(!d||!d.features||!d.features.length||i.value.trim()!==q||document.activeElement!==i)return;
-d.features.forEach(function(x,n){var li=document.createElement('li');li.id='adr'+n;li.setAttribute('role','option');li.textContent=x.properties.label+(x.properties.type==='municipality'?' ('+x.properties.postcode+')':'');
+ferme();if(!d||!d.features||i.value.trim()!==q||document.activeElement!==i)return;
+// Adresses et lieux (mairie, hôpital...) ; on garde le numéro tapé quand seule la rue est connue.
+var num=(q.match(/^\d+( ?(bis|ter))?(?= )/i)||[''])[0], vus=[];
+d.features.forEach(function(x){var p=x.properties,v;
+if(p.score<0.4||vus.length>=5)return;
+if(p._type==='poi'){if((p.category||[]).indexOf('transport')>=0||!p.toponym)return;v=p.toponym+', '+[].concat(p.postcode||'')[0]+' '+[].concat(p.city||'')[0];}
+else{v=p.label+(p.type==='municipality'?' ('+p.postcode+')':'');if(num&&p.type==='street')v=num+' '+v;}
+if(vus.indexOf(v)>=0)return;vus.push(v);
+var li=document.createElement('li');li.id='adr'+vus.length;li.setAttribute('role','option');li.textContent=v;
 li.addEventListener('pointerdown',function(e){e.preventDefault();});li.addEventListener('click',function(){choisit(li);});L.appendChild(li);});
+if(!vus.length)return;
 L.hidden=false;i.setAttribute('aria-expanded','true');}).catch(function(){});},300);});
 i.addEventListener('keydown',function(e){
 if(L.hidden)return;var o=L.children;
